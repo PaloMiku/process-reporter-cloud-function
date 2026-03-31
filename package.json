@@ -1,0 +1,23 @@
+{
+  "name": "process-reporter-cloud-function",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Process Reporter 云函数（Node + Cloudflare Workers）",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "start": "node index.mjs",
+    "env:sync": "node scripts/sync-dev-vars.mjs",
+    "worker:dev": "pnpm run env:sync && wrangler dev worker.mjs",
+    "worker:deploy": "wrangler deploy worker.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.10.0"
+  }
+}

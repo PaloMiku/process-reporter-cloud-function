@@ -1,0 +1,20 @@
+name = "process-reporter-receiver"
+main = "worker.mjs"
+compatibility_date = "2026-04-01"
+
+[vars]
+REPORT_PATH = "/report"
+REPORT_LATEST_PATH = "/report/latest"
+RATE_LIMIT_PER_MINUTE = "120"
+PUBLIC_CACHE_SECONDS = "15"
+OFFLINE_TIMEOUT_SECONDS = "300"
+ALLOW_ORIGIN = "*"
+REQUIRE_READ_TOKEN = "false"
+# 多域白名单可用 ALLOW_ORIGINS（逗号分隔），与 ALLOW_ORIGIN 二选一
+# ALLOW_ORIGINS = "https://blog.example.com,https://www.example.com"
+# REPORT_TOKEN 建议通过 `wrangler secret put REPORT_TOKEN` 设置
+
+# 如需使用 KV 持久化，请先创建 KV 并取消下面注释
+# [[kv_namespaces]]
+# binding = "REPORT_KV"
+# id = "your-kv-id"
